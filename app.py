@@ -119,7 +119,7 @@ custom_css = """
 }
 
 #search-bar {
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 }
 
 #search-bar textarea {
