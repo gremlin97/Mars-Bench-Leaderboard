@@ -118,13 +118,13 @@ custom_css = """
     margin-top: 15px;
 }
 
-#search-bar-table-box > div:first-child {
-    background: none;
-    border: none;
+#search-bar {
+    margin-bottom: 20px;
 }
 
-#search-bar {
-    padding: 0px;
+#search-bar textarea {
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
 }
 
 table td:first-child,
