@@ -163,14 +163,14 @@ table th:first-child {
 }
 """
 
-TITLE = """<h1 align="center" id="space-title">Mars Vision Leaderboard</h1>"""
+TITLE = """<h1 align="center" id="space-title">MarsBench Leaderboard</h1>"""
 
 INTRO = """
 A comprehensive benchmark for evaluating computer vision models on Mars-specific datasets.
 This leaderboard tracks model performance across three key tasks: classification, segmentation, and object detection.
 """
 
-demo = gr.Blocks(css=custom_css, title="Mars Vision Leaderboard")
+demo = gr.Blocks(css=custom_css, title="MarsBench Leaderboard")
 with demo:
     gr.HTML(TITLE)
     gr.Markdown(INTRO, elem_classes="markdown-text")
