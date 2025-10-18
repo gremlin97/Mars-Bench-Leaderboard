@@ -1,0 +1,16 @@
+Model,Organization,Dataset,mAP,IoU
+Faster R-CNN,Meta,Mars Crater,78.5,0.72
+YOLOv5,Ultralytics,Mars Crater,80.2,0.74
+DETR,Meta,Mars Crater,82.1,0.76
+RetinaNet,Meta,Mars Crater,79.3,0.73
+SSD,Google,Mars Crater,77.8,0.71
+Faster R-CNN,Meta,Rover Component,75.6,0.69
+YOLOv5,Ultralytics,Rover Component,77.3,0.71
+DETR,Meta,Rover Component,78.9,0.73
+RetinaNet,Meta,Rover Component,76.7,0.70
+SSD,Google,Rover Component,75.1,0.68
+Faster R-CNN,Meta,Geological Feature,73.4,0.67
+YOLOv5,Ultralytics,Geological Feature,75.1,0.69
+DETR,Meta,Geological Feature,76.7,0.71
+RetinaNet,Meta,Geological Feature,74.5,0.68
+SSD,Google,Geological Feature,73.0,0.67

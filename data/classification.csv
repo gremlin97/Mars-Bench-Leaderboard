@@ -1,0 +1,16 @@
+Model,Organization,Dataset,Accuracy,F1-Score
+ResNet-50,Microsoft,DoMars16,92.5,91.8
+ViT-Base,Google,DoMars16,94.2,93.5
+Swin-T,Microsoft,DoMars16,95.8,94.9
+InceptionV3,Google,DoMars16,93.1,92.4
+SqueezeNet,DeepMind,DoMars16,89.7,88.6
+ResNet-50,Microsoft,Atmospheric Dust,88.3,87.5
+ViT-Base,Google,Atmospheric Dust,90.1,89.2
+Swin-T,Microsoft,Atmospheric Dust,91.5,90.7
+InceptionV3,Google,Atmospheric Dust,89.8,88.9
+SqueezeNet,DeepMind,Atmospheric Dust,87.2,86.3
+ResNet-50,Microsoft,Martian Frost,85.6,84.8
+ViT-Base,Google,Martian Frost,87.9,86.9
+Swin-T,Microsoft,Martian Frost,88.4,87.5
+InceptionV3,Google,Martian Frost,86.7,85.8
+SqueezeNet,DeepMind,Martian Frost,84.3,83.4
