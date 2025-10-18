@@ -244,5 +244,125 @@ with demo:
         build_tab(SEGMENTATION_DATA, "🏅 Segmentation")
         build_tab(DETECTION_DATA, "🏅 Object Detection")
 
+        with gr.TabItem("📝 Submit", elem_id="submit-tab"):
+            gr.Markdown("""
+            # Submit Your Model Results
+
+            To submit your model's results to the Mars Vision Leaderboard, please provide the following information.
+            All submissions will be reviewed before being added to the leaderboard.
+
+            **After filling out this form, click "Generate Submission Text" and then open a discussion on this Space's Community tab with the generated text.**
+            """)
+
+            with gr.Row():
+                with gr.Column():
+                    submit_task = gr.Dropdown(
+                        choices=["Classification", "Segmentation", "Object Detection"],
+                        label="Task Type",
+                        info="Select the task category"
+                    )
+                    submit_model = gr.Textbox(
+                        label="Model Name",
+                        placeholder="e.g., ResNet-50",
+                        info="Name of your model"
+                    )
+                    submit_org = gr.Textbox(
+                        label="Organization",
+                        placeholder="e.g., Microsoft, Google",
+                        info="Your organization or affiliation"
+                    )
+                    submit_dataset = gr.Textbox(
+                        label="Dataset",
+                        placeholder="e.g., DoMars16, Mars Crater",
+                        info="Dataset used for evaluation"
+                    )
+
+                with gr.Column():
+                    submit_metrics = gr.Textbox(
+                        label="Metrics (JSON format)",
+                        placeholder='{"Accuracy": 95.8, "F1-Score": 94.9}',
+                        info="Provide metrics in JSON format",
+                        lines=3
+                    )
+                    submit_paper = gr.Textbox(
+                        label="Paper Link (Optional)",
+                        placeholder="https://arxiv.org/abs/...",
+                        info="Link to your research paper"
+                    )
+                    submit_code = gr.Textbox(
+                        label="Code Repository (Optional)",
+                        placeholder="https://github.com/...",
+                        info="Link to your code repository"
+                    )
+                    submit_email = gr.Textbox(
+                        label="Contact Email",
+                        placeholder="your.email@example.com",
+                        info="We'll contact you about your submission"
+                    )
+
+            submit_notes = gr.Textbox(
+                label="Additional Notes (Optional)",
+                placeholder="Training details, hyperparameters, reproduction instructions...",
+                lines=4,
+                info="Any additional information"
+            )
+
+            generate_btn = gr.Button("Generate Submission Text", variant="primary", size="lg")
+            submission_output = gr.Textbox(
+                label="Copy this text and create a new discussion in the Community tab",
+                lines=15,
+                interactive=True
+            )
+
+            gr.Markdown("""
+            ### How to submit:
+            1. Fill out the form above
+            2. Click "Generate Submission Text"
+            3. Copy the generated text
+            4. Go to the [Community tab](https://huggingface.co/spaces/gremlin97/MarsBoard/discussions)
+            5. Click "New discussion"
+            6. Paste the text and submit
+
+            We'll review your submission and add it to the leaderboard if approved.
+            """)
+
+            def generate_submission_text(task, model, org, dataset, metrics, paper, code, email, notes):
+                if not all([task, model, org, dataset, metrics, email]):
+                    return "❌ Error: Please fill in all required fields (Task Type, Model Name, Organization, Dataset, Metrics, Contact Email)"
+
+                submission_text = f"""## New Model Submission
+
+**Task Type:** {task}
+**Model Name:** {model}
+**Organization:** {org}
+**Dataset:** {dataset}
+
+### Metrics
+```json
+{metrics}
+```
+
+### Links
+- **Paper:** {paper if paper else "N/A"}
+- **Code:** {code if code else "N/A"}
+
+### Contact
+**Email:** {email}
+
+### Additional Notes
+{notes if notes else "N/A"}
+
+---
+*Please review this submission for inclusion in the Mars Vision Leaderboard.*
+"""
+                return submission_text
+
+            generate_btn.click(
+                generate_submission_text,
+                inputs=[submit_task, submit_model, submit_org, submit_dataset, submit_metrics,
+                       submit_paper, submit_code, submit_email, submit_notes],
+                outputs=submission_output
+            )
+
 if __name__ == "__main__":
     demo.launch()
