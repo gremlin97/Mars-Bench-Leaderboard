@@ -164,7 +164,6 @@ custom_css = """
     font-weight: bold;
     text-align: center;
     padding: 12px 8px;
-    background-color: #f8f9fa;
     white-space: normal;
     word-wrap: break-word;
 }
