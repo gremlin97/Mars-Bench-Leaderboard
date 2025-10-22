@@ -49,7 +49,7 @@ def build_tab(df, name):
     datasets = sorted(df["Dataset"].unique().tolist())
     models = sorted(df["Model"].unique().tolist())
     organizations = sorted(df["Organization"].unique().tolist())
-    metric_cols = [col for col in df.columns if col not in ["Model", "Organization", "Dataset"]]
+    metric_cols = [col for col in df.columns if col not in ["Model", "Organization", "Dataset", "First Author", "Author Link"]]
 
     # Create pivoted dataframe
     pivoted_data = []
@@ -57,7 +57,14 @@ def build_tab(df, name):
         for org in organizations:
             model_org_data = df[(df["Model"] == model) & (df["Organization"] == org)]
             if not model_org_data.empty:
-                row = {"Model": model, "Organization": org}
+                # Get First Author and Author Link from the first entry (they should be the same for model+org)
+                first_author = model_org_data["First Author"].values[0]
+                author_link = model_org_data["Author Link"].values[0]
+
+                # Create HTML link for First Author
+                author_html = f'<a href="{author_link}" target="_blank">{first_author}</a>'
+
+                row = {"Model": model, "Organization": org, "First Author": author_html}
                 for dataset in datasets:
                     dataset_data = model_org_data[model_org_data["Dataset"] == dataset]
                     if not dataset_data.empty:
@@ -78,7 +85,7 @@ def build_tab(df, name):
         for metric in metric_cols:
             metric_combo_cols.append(f"{dataset} ({metric})")
 
-    all_cols = ["Model", "Organization"] + metric_combo_cols
+    all_cols = ["Model", "Organization", "First Author"] + metric_combo_cols
 
     with gr.TabItem(name, elem_id="llm-benchmark-tab-table"):
         with gr.Row():
@@ -100,7 +107,8 @@ def build_tab(df, name):
                     value=pivoted_df,
                     wrap=True,
                     interactive=False,
-                    elem_id="leaderboard-table"
+                    elem_id="leaderboard-table",
+                    datatype=["str"] * len(pivoted_df.columns)
                 )
 
             with gr.Column(scale=1):
@@ -187,6 +195,22 @@ custom_css = """
 #leaderboard-table thead th:nth-child(2) {
     text-align: left;
     min-width: 100px;
+}
+
+#leaderboard-table tbody td:nth-child(3),
+#leaderboard-table thead th:nth-child(3) {
+    text-align: left;
+    min-width: 120px;
+}
+
+/* Style links in First Author column */
+#leaderboard-table a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+#leaderboard-table a:hover {
+    text-decoration: underline;
 }
 
 /* Remove any interactive elements from table */
