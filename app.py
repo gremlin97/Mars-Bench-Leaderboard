@@ -1,7 +1,6 @@
 import gradio as gr
 import pandas as pd
 import os
-from gradio_leaderboard import Leaderboard, ColumnFilter, SelectColumns
 
 # Load data from CSV files
 DATA_DIR = "data"
@@ -107,11 +106,20 @@ def build_tab(df, name):
                     elem_classes="column-select"
                 )
 
-                table = Leaderboard(
+                # Set datatype to 'markdown' for First Author column to enable clickable links
+                datatypes = []
+                for col in pivoted_df.columns:
+                    if col == "First Author":
+                        datatypes.append("markdown")
+                    else:
+                        datatypes.append("str")
+
+                table = gr.Dataframe(
                     value=pivoted_df,
                     elem_id="leaderboard-table",
                     interactive=False,
-                    select_columns=False
+                    wrap=True,
+                    datatype=datatypes
                 )
 
             with gr.Column(scale=1):
