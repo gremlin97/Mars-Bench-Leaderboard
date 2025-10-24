@@ -1,5 +1,5 @@
 ---
-title: Mars Vision Leaderboard
+title: Mars-Bench
 emoji: 🚀
 colorFrom: red
 colorTo: yellow
@@ -9,9 +9,9 @@ app_file: app.py
 pinned: false
 ---
 
-# Mars Vision Leaderboard 🚀
+# Mars-Bench 🚀
 
-A modern leaderboard for comparing state-of-the-art computer vision models across different tasks: Classification, Segmentation, and Object Detection.
+A comprehensive benchmark and leaderboard for comparing state-of-the-art computer vision models on Mars-specific datasets across different tasks: Classification, Segmentation, and Object Detection.
 
 ## Features
 

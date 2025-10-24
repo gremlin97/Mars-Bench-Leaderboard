@@ -293,14 +293,14 @@ custom_css = """
 }
 """
 
-TITLE = """<h1 align="center" id="space-title">MarsBench Leaderboard</h1>"""
+TITLE = """<h1 align="center" id="space-title">Mars-Bench Leaderboard</h1>"""
 
 INTRO = """
 A comprehensive benchmark for evaluating computer vision models on Mars-specific datasets.
 This leaderboard tracks model performance across three key tasks: classification, segmentation, and object detection.
 """
 
-demo = gr.Blocks(css=custom_css, title="MarsBench Leaderboard")
+demo = gr.Blocks(css=custom_css, title="Mars-Bench Leaderboard")
 with demo:
     gr.HTML(TITLE)
     gr.Markdown(INTRO, elem_classes="markdown-text")
@@ -314,7 +314,7 @@ with demo:
             gr.Markdown("""
             # Submit Your Model Results
 
-            To submit your model's results to the Mars Vision Leaderboard, please provide the following information.
+            To submit your model's results to Mars-Bench, please provide the following information.
             All submissions will be reviewed before being added to the leaderboard.
             """)
 
@@ -433,7 +433,7 @@ with demo:
 {notes if notes else "N/A"}
 
 ---
-*Please review this submission for inclusion in the Mars Vision Leaderboard.*
+*Please review this submission for inclusion in Mars-Bench.*
 """
                 return submission_text
 
