@@ -1,4 +1,4 @@
-Model,Organization,Dataset,Accuracy,F1-Score,First Author,Author Link
+Model,Organization,Dataset,Accuracy,F1-Score,Author,Author Link
 ResNet-50,Microsoft,DoMars16,92.5,91.8,K. He,https://kaiminghe.github.io/
 ViT-Base,Google,DoMars16,94.2,93.5,A. Dosovitskiy,https://scholar.google.com/citations?user=UfvnhKcAAAAJ
 Swin-T,Microsoft,DoMars16,95.8,94.9,Z. Liu,https://scholar.google.com/citations?user=nHh9PSsAAAAJ
