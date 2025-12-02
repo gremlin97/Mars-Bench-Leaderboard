@@ -1,16 +1,9 @@
-Model,Organization,Dataset,Dice Score,IoU,First Author,Author Link
-U-Net,OpenAI,Mars Terrain,0.85,0.74,O. Ronneberger,https://scholar.google.com/citations?user=MXXkjXkAAAAJ
-DeepLabV3+,Google,Mars Terrain,0.87,0.76,L. Chen,https://scholar.google.com/citations?user=WicCTRsAAAAJ
-Mask R-CNN,Meta,Mars Terrain,0.88,0.78,K. He,https://kaiminghe.github.io/
-SegFormer,NVIDIA,Mars Terrain,0.86,0.75,E. Xie,https://scholar.google.com/citations?user=txgkZ0kAAAAJ
-HRNet,Microsoft,Mars Terrain,0.84,0.73,J. Wang,https://scholar.google.com/citations?user=aYKQn88AAAAJ
-U-Net,OpenAI,Dust Storm,0.82,0.70,O. Ronneberger,https://scholar.google.com/citations?user=MXXkjXkAAAAJ
-DeepLabV3+,Google,Dust Storm,0.84,0.72,L. Chen,https://scholar.google.com/citations?user=WicCTRsAAAAJ
-Mask R-CNN,Meta,Dust Storm,0.85,0.74,K. He,https://kaiminghe.github.io/
-SegFormer,NVIDIA,Dust Storm,0.83,0.71,E. Xie,https://scholar.google.com/citations?user=txgkZ0kAAAAJ
-HRNet,Microsoft,Dust Storm,0.82,0.70,J. Wang,https://scholar.google.com/citations?user=aYKQn88AAAAJ
-U-Net,OpenAI,Geological Feature,0.81,0.68,O. Ronneberger,https://scholar.google.com/citations?user=MXXkjXkAAAAJ
-DeepLabV3+,Google,Geological Feature,0.83,0.70,L. Chen,https://scholar.google.com/citations?user=WicCTRsAAAAJ
-Mask R-CNN,Meta,Geological Feature,0.84,0.72,K. He,https://kaiminghe.github.io/
-SegFormer,NVIDIA,Geological Feature,0.82,0.69,E. Xie,https://scholar.google.com/citations?user=txgkZ0kAAAAJ
-HRNet,Microsoft,Geological Feature,0.81,0.68,J. Wang,https://scholar.google.com/citations?user=aYKQn88AAAAJ
+Model,Organization,Dataset,Dice Score,IoU,Author,Author Link
+Under Construction,Under Construction,boulder_seg,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,conequest_seg,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,crater_binary_seg,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,crater_multi_seg,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,mars_seg_mer,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,mars_seg_msl,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,mmls,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,s5mars,Under Construction,Under Construction,Under Construction,

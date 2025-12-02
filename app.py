@@ -49,7 +49,7 @@ def build_tab(df, name):
     datasets = sorted(df["Dataset"].unique().tolist())
     models = sorted(df["Model"].unique().tolist())
     organizations = sorted(df["Organization"].unique().tolist())
-    metric_cols = [col for col in df.columns if col not in ["Model", "Organization", "Dataset", "First Author", "Author Link"]]
+    metric_cols = [col for col in df.columns if col not in ["Model", "Organization", "Dataset", "Author", "Author Link"]]
 
     # Create pivoted dataframe
     pivoted_data = []
@@ -57,17 +57,17 @@ def build_tab(df, name):
         for org in organizations:
             model_org_data = df[(df["Model"] == model) & (df["Organization"] == org)]
             if not model_org_data.empty:
-                # Get First Author and Author Link from the first entry (they should be the same for model+org)
-                first_author = model_org_data["First Author"].values[0]
+                # Get Author and Author Link from the first entry (they should be the same for model+org)
+                author = model_org_data["Author"].values[0]
                 author_link = model_org_data["Author Link"].values[0]
 
                 # Format as markdown link if author_link exists
                 if pd.notna(author_link) and author_link.strip():
-                    author_display = f"[{first_author}]({author_link})"
+                    author_display = f"[{author}]({author_link})"
                 else:
-                    author_display = first_author
+                    author_display = author
 
-                row = {"Model": model, "Organization": org, "First Author": author_display}
+                row = {"Model": model, "Organization": org, "Author": author_display}
                 for dataset in datasets:
                     dataset_data = model_org_data[model_org_data["Dataset"] == dataset]
                     if not dataset_data.empty:
@@ -88,7 +88,7 @@ def build_tab(df, name):
         for metric in metric_cols:
             metric_combo_cols.append(f"{dataset} ({metric})")
 
-    all_cols = ["Model", "Organization", "First Author"] + metric_combo_cols
+    all_cols = ["Model", "Organization", "Author"] + metric_combo_cols
 
     with gr.TabItem(name, elem_id="llm-benchmark-tab-table"):
         with gr.Row():
@@ -100,7 +100,7 @@ def build_tab(df, name):
                 )
 
                 # Column selector for base columns only (not dataset+metric combos)
-                base_cols = ["Model", "Organization", "First Author"]
+                base_cols = ["Model", "Organization", "Author"]
                 col_selector = gr.CheckboxGroup(
                     choices=base_cols,
                     value=base_cols,
@@ -108,10 +108,10 @@ def build_tab(df, name):
                     elem_classes="column-select"
                 )
 
-                # Set datatype to 'markdown' for First Author column to enable clickable links
+                # Set datatype to 'markdown' for Author column to enable clickable links
                 datatypes = []
                 for col in pivoted_df.columns:
-                    if col == "First Author":
+                    if col == "Author":
                         datatypes.append("markdown")
                     else:
                         datatypes.append("str")
@@ -246,7 +246,7 @@ custom_css = """
     min-width: 120px;
 }
 
-/* Style links in First Author column */
+/* Style links in Author column */
 #leaderboard-table a {
     color: #0066cc;
     text-decoration: none;
@@ -354,10 +354,10 @@ with demo:
                     )
 
                 with gr.Column():
-                    submit_first_author = gr.Textbox(
-                        label="First Author",
+                    submit_author = gr.Textbox(
+                        label="Author",
                         placeholder="e.g., K. He",
-                        info="Name of the first author"
+                        info="Name of the author"
                     )
                     submit_author_link = gr.Textbox(
                         label="Author Page Link (Optional)",
@@ -404,9 +404,9 @@ with demo:
             We'll review your submission and add it to the leaderboard if approved.
             """)
 
-            def generate_submission_text(task, model, org, dataset, first_author, author_link, metrics, paper, code, email, notes):
-                if not all([task, model, org, dataset, first_author, metrics, email]):
-                    return "❌ Error: Please fill in all required fields (Task Type, Model Name, Organization, Dataset, First Author, Metrics, Contact Email)"
+            def generate_submission_text(task, model, org, dataset, author, author_link, metrics, paper, code, email, notes):
+                if not all([task, model, org, dataset, author, metrics, email]):
+                    return "❌ Error: Please fill in all required fields (Task Type, Model Name, Organization, Dataset, Author, Metrics, Contact Email)"
 
                 submission_text = f"""## New Model Submission
 
@@ -414,7 +414,7 @@ with demo:
 **Model Name:** {model}
 **Organization:** {org}
 **Dataset:** {dataset}
-**First Author:** {first_author}
+**Author:** {author}
 **Author Page Link:** {author_link if author_link else "N/A"}
 
 ### Metrics
@@ -439,7 +439,7 @@ with demo:
 
             generate_btn.click(
                 generate_submission_text,
-                inputs=[submit_task, submit_model, submit_org, submit_dataset, submit_first_author,
+                inputs=[submit_task, submit_model, submit_org, submit_dataset, submit_author,
                        submit_author_link, submit_metrics, submit_paper, submit_code, submit_email, submit_notes],
                 outputs=submission_output
             )

@@ -1,16 +1,10 @@
-Model,Organization,Dataset,Accuracy,F1-Score,First Author,Author Link
-ResNet-50,Microsoft,DoMars16,92.5,91.8,K. He,https://kaiminghe.github.io/
-ViT-Base,Google,DoMars16,94.2,93.5,A. Dosovitskiy,https://scholar.google.com/citations?user=UfvnhKcAAAAJ
-Swin-T,Microsoft,DoMars16,95.8,94.9,Z. Liu,https://scholar.google.com/citations?user=nHh9PSsAAAAJ
-InceptionV3,Google,DoMars16,93.1,92.4,C. Szegedy,https://scholar.google.com/citations?user=3QeF7mAAAAAJ
-SqueezeNet,DeepMind,DoMars16,89.7,88.6,F. Iandola,https://scholar.google.com/citations?user=LvWAIwUAAAAJ
-ResNet-50,Microsoft,Atmospheric Dust,88.3,87.5,K. He,https://kaiminghe.github.io/
-ViT-Base,Google,Atmospheric Dust,90.1,89.2,A. Dosovitskiy,https://scholar.google.com/citations?user=UfvnhKcAAAAJ
-Swin-T,Microsoft,Atmospheric Dust,91.5,90.7,Z. Liu,https://scholar.google.com/citations?user=nHh9PSsAAAAJ
-InceptionV3,Google,Atmospheric Dust,89.8,88.9,C. Szegedy,https://scholar.google.com/citations?user=3QeF7mAAAAAJ
-SqueezeNet,DeepMind,Atmospheric Dust,87.2,86.3,F. Iandola,https://scholar.google.com/citations?user=LvWAIwUAAAAJ
-ResNet-50,Microsoft,Martian Frost,85.6,84.8,K. He,https://kaiminghe.github.io/
-ViT-Base,Google,Martian Frost,87.9,86.9,A. Dosovitskiy,https://scholar.google.com/citations?user=UfvnhKcAAAAJ
-Swin-T,Microsoft,Martian Frost,88.4,87.5,Z. Liu,https://scholar.google.com/citations?user=nHh9PSsAAAAJ
-InceptionV3,Google,Martian Frost,86.7,85.8,C. Szegedy,https://scholar.google.com/citations?user=3QeF7mAAAAAJ
-SqueezeNet,DeepMind,Martian Frost,84.3,83.4,F. Iandola,https://scholar.google.com/citations?user=LvWAIwUAAAAJ
+Model,Organization,Dataset,Accuracy,F1-Score,Author,Author Link
+Under Construction,Under Construction,atmospheric_dust_cls_edr,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,atmospheric_dust_cls_rdr,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,change_cls_ctx,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,change_cls_hirise,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,domars16k,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,frost_cls,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,landmark_cls,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,surface_cls,Under Construction,Under Construction,Under Construction,
+Under Construction,Under Construction,surface_multi_label_cls,Under Construction,Under Construction,Under Construction,
