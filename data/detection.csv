@@ -1,4 +1,10 @@
-Model,Organization,Dataset,mAP,IoU,Author,Author Link
-Under Construction,Under Construction,boulder_det,Under Construction,Under Construction,Under Construction,
-Under Construction,Under Construction,conequest_det,Under Construction,Under Construction,Under Construction,
-Under Construction,Under Construction,dust_devil_det,Under Construction,Under Construction,Under Construction,
+Model,Organization,Dataset,mAP,Author,Author Link
+Faster R-CNN,Mars-Bench,boulder_det,0.0181,Mars-Bench Team,
+Faster R-CNN,Mars-Bench,conequest_det,0.1324,Mars-Bench Team,
+Faster R-CNN,Mars-Bench,dust_devil_det,0.3207,Mars-Bench Team,
+RetinaNet,Mars-Bench,boulder_det,0.0105,Mars-Bench Team,
+RetinaNet,Mars-Bench,conequest_det,0.1599,Mars-Bench Team,
+RetinaNet,Mars-Bench,dust_devil_det,0.3408,Mars-Bench Team,
+SSD,Mars-Bench,boulder_det,0.0,Mars-Bench Team,
+SSD,Mars-Bench,conequest_det,0.013,Mars-Bench Team,
+SSD,Mars-Bench,dust_devil_det,0.0064,Mars-Bench Team,
